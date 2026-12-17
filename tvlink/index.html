@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="모두의 리모컨 TV 연결, 리모컨 편집, Plus와 PRO 구매 복원, 데이터 삭제 안내 및 문의. TV Link support for Android TV and Google TV.">
+<title>모두의 리모컨 · TV Link | 사용 안내 및 지원</title>
+<link rel="icon" href="icon.png" type="image/png">
+<style>
+:root{--bg:#f8f7f3;--ink:#232522;--body:#343931;--sub:#565f57;--accent:#086451;--line:#d7dad2;--tint:#e7eee8;--surface:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--body);font:17px/1.8 system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-wrap:anywhere;word-break:keep-all}
+header,main,footer{max-width:48rem;padding:0 2rem;margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.94rem}
+header{padding-block:1.5rem}
+header span{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;color:var(--ink)}
+header span::before{content:"";width:1.3rem;height:1.3rem;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 21%,var(--bg) 23% 30%,var(--ink) 32% 100%)}
+a{color:var(--accent);text-underline-offset:.21em;text-decoration-thickness:1px}
+nav{display:flex;gap:.3rem;flex-wrap:wrap}
+nav a{padding:.5rem .65rem;text-decoration:none;border-radius:.65rem}
+nav a:hover,nav a:focus-visible{background:var(--tint);text-decoration:underline}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+article{scroll-margin-top:6rem}
+h1,h2,p,ol{margin:0}
+h1,h2{line-height:1.35;letter-spacing:-.04em;color:var(--ink);text-wrap:balance}
+h1{font-size:clamp(1.85rem,5vw,2.8rem)}
+h2{font-size:1.35rem;margin:2.2rem 0 1rem}
+h2+p{margin-bottom:1.4rem}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 7.5rem;gap:1.5rem;align-items:center;padding:1.4rem 0}
+.hero p{color:var(--sub);margin-top:.8rem}
+.hero img{border-radius:24%;width:100%;height:auto;display:block}
+.intro{font-size:.93rem;color:var(--sub);margin-top:1rem}
+ol{padding:1.4rem;font-weight:500;background:var(--tint);border-radius:1.2rem;list-style:none;counter-reset:steps}
+li{counter-increment:steps;display:flex;gap:.8rem}
+li+li{margin-top:.9rem}
+li::before{content:counter(steps);width:1.65rem;height:1.65rem;border-radius:50%;flex:none;display:grid;place-items:center;color:var(--bg);background:var(--ink);font-weight:700;font-size:.88rem;margin-top:.13rem}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;cursor:pointer;list-style:none;font-weight:680;color:var(--ink);padding-block:1.05rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";display:block;flex:none;transform:translateY(-.15rem) rotate(45deg);width:.6rem;height:.6rem;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);margin-inline-end:.38rem}
+details[open] summary::after{transform:translateY(.18rem) rotate(225deg)}
+details p{padding:0 1.25rem 1.3rem 0}
+details p+p{margin-top:-.6rem}
+.contact{padding:1.4rem;margin:2.4rem 0;border-radius:1.1rem;background:var(--surface);border:1px solid var(--line)}
+.contact h2{margin:0 0 .6rem}
+.contact p{margin:0 0 .8rem}
+.contact a{font-weight:650}
+footer{border-top:1px solid var(--line);color:var(--sub);padding-block:1.4rem 2.4rem}
+article[lang=en]{word-break:normal}
+@supports selector(body:has(#en:target)){
+article[lang=en]{display:none}
+body:has(#en:target) article[lang=ko]{display:none}
+body:has(#en:target) article[lang=en]{display:block}
+body:not(:has(#en:target)) nav a[href="#ko"],body:has(#en:target) nav a[href="#en"]{background:var(--tint);font-weight:700}
+}
+@media(max-width:650px){body{font-size:16px}header,main,footer{padding-inline:1.25rem}header{padding-block:1rem}.hero{padding:.8rem 0 .3rem;grid-template-columns:minmax(0,1fr) 4rem;gap:.65rem;align-items:start}.hero p{grid-column:1/-1}.hero div{display:contents}.hero h1{align-self:center}.hero img{grid-column:2;grid-row:1}.hero p{margin-top:.3rem}ol,.contact{padding:1rem}li{gap:.65rem}h2{margin-top:1.8rem}header,footer{font-size:.9rem}nav a{padding-inline:.5rem}}
+@media(prefers-color-scheme:dark){:root{--bg:#191b19;--ink:#f5f6ee;--body:#dfe2d9;--sub:#bcc2b8;--accent:#92e0c6;--line:#3c423d;--tint:#24362f;--surface:#202320}}
+</style>
+</head>
+<body>
+<header><span>TV Link</span><nav aria-label="언어 선택 · Language"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a></nav></header>
+<main>
+<article id="ko" lang="ko">
+<div class="hero"><div><h1>모두의 리모컨</h1>
+<p>휴대폰으로 Android TV와 Google TV를 조작하세요. TV마다 자주 쓰는 버튼을 고르고, 검색어는 휴대폰 키보드로 입력할 수 있어요.</p></div>
+<img src="icon.png" alt="" width="512" height="512"></div>
+<h2>처음 연결하기</h2>
+<ol>
+<li><span>TV를 켜고 휴대폰과 TV를 같은 Wi‑Fi에 연결하세요.</span></li>
+<li><span>휴대폰에서 <strong>TV 찾기</strong>를 누르고 조작할 TV를 고르세요.</span></li>
+<li><span>TV에 표시된 <strong>6자리 코드</strong>를 입력하세요. 연결되면 바로 리모컨을 쓸 수 있어요.</span></li>
+</ol>
+<p class="intro">기본 조작은 TV의 Android TV Remote Service를 사용합니다. 앱 화면은 한국어로 제공되며, 제조사와 TV 모델, 사용 중인 앱에 따라 전원, 볼륨, 입력과 음성 기능이 다를 수 있습니다.</p>
+<h2>자주 묻는 질문</h2>
+<details><summary>TV가 목록에 없어요</summary>
+<p>휴대폰과 TV가 같은 네트워크에 있는지, 게스트 Wi‑Fi에서 기기 간 통신을 제한하는지 확인하세요. <strong>IP 주소로 연결</strong>을 선택해 TV의 네트워크 설정에 표시된 주소를 입력해 보세요. 모든 스마트 TV가 Android TV 리모컨 방식을 지원하는 것은 아닙니다.</p></details>
+<details><summary>TV마다 다른 버튼을 쓰고 싶어요</summary>
+<p>상단 TV 이름을 눌러 기기를 바꾸고 <strong>설정 → 내 리모컨</strong>에서 버튼을 편집하세요. 자주 쓰는 앱을 모아 놓거나 방향키와 터치패드를 배치할 수 있습니다. <strong>설정 → 위젯 및 잠금화면</strong>에서는 휴대폰에서 바로 쓸 버튼을 고를 수 있어요.</p></details>
+<details><summary>TV에 설치한 앱과 마우스는 어떻게 쓰나요?</summary>
+<p>선택 기능인 <strong>Plus</strong>를 사용하려면 먼저 기본 연결을 마치세요. TV에도 앱을 설치하고 <strong>모두의 리모컨 TV</strong>를 여세요. 목록 공유 안내를 확인하고 동의하면 등록한 휴대폰에 실행 가능한 앱 이름, 패키지 ID와 아이콘을 보내 저장합니다.</p>
+<p>휴대폰에서 <strong>설정 → TV 연결 관리 → Plus 연결</strong>을 누르고 TV의 QR을 스캔하거나 코드를 직접 입력하세요. TV의 <strong>목록 공유 중지</strong>로 새 연결과 목록 전송을 멈출 수 있습니다.</p>
+<p>마우스는 TV의 <strong>마우스 허용</strong>과 접근성 서비스 설정이 필요합니다. 등록된 휴대폰에서 포인터 이동, 클릭, 스크롤, 드래그를 전달합니다. TV 홈으로 나간 뒤 휴대폰에서 <strong>마우스 패드</strong>를 여세요. TV 앱에서 <strong>마우스 해제</strong>를 눌러 중지할 수 있습니다.</p></details>
+<details><summary>무료 버전과 PRO는 어떻게 다른가요?</summary>
+<p>무료 버전은 휴대폰에 광고가 표시될 수 있습니다. <strong>PRO</strong>는 휴대폰 광고를 없애는 일회성 구매입니다. 가격은 해당 스토어의 결제 화면에서 확인하세요. TV, 위젯과 잠금화면에는 광고가 없습니다. Plus 연결에는 PRO 구매가 필요하지 않습니다.</p>
+<p>재설치 후에는 처음 결제한 스토어와 계정을 사용해 <strong>설정 → PRO 구매 → 구매 복원</strong>을 선택하세요. 결제 확인 중에는 다시 구매하지 말고 <strong>결제 상태 확인</strong>을 눌러 주세요.</p></details>
+<details><summary>연결 정보와 저장한 데이터를 지우려면요?</summary>
+<p>Plus를 사용했다면 TV의 <strong>기기 관리</strong>에서 휴대폰을 해제하고, 휴대폰의 <strong>등록한 TV 관리 → 관리 → 이 휴대폰에서 등록 해제</strong>를 선택하세요. 기본 연결은 <strong>설정 → TV 연결 관리 → 이 TV 연결 해제</strong>에서 지울 수 있습니다.</p>
+<p>남은 설정과 이미지는 각 기기의 Android 설정에서 앱 데이터를 삭제하거나 앱을 제거해 지울 수 있습니다. <a href="privacy.html#delete-ko">보관 및 삭제 방법과 개인정보 문의</a></p></details>
+<section class="contact"><h2>도움이 필요하신가요?</h2>
+<p>TV와 휴대폰 모델, 문제가 생긴 화면과 직전에 누른 버튼을 알려주세요. QR, 인증 코드, 비밀번호나 결제 정보는 보내지 마세요.</p>
+<a href="mailto:sdlckdrl@gmail.com">sdlckdrl@gmail.com</a></section>
+<a href="privacy.html">개인정보처리방침</a>
+</article>
+<article id="en" lang="en">
+<div class="hero"><div><h1>TV Link</h1>
+<p>Control your Android TV or Google TV from your phone. Choose different buttons for each TV and type searches on your phone keyboard.</p></div>
+<img src="icon.png" alt="" width="512" height="512"></div>
+<h2>Connect for the first time</h2>
+<ol>
+<li><span>Turn on the TV. Connect your phone and TV to the same Wi‑Fi network.</span></li>
+<li><span>On your phone, tap <strong>TV 찾기</strong> (Find a TV) and select your TV.</span></li>
+<li><span>Enter the <strong>six-character code</strong> shown on your TV. The remote is ready when pairing finishes.</span></li>
+</ol>
+<p class="intro">The app interface is in Korean. Basic controls use Android TV Remote Service. Power, volume, text entry and voice support vary by manufacturer, model and TV app.</p>
+<h2>Frequently asked questions</h2>
+<details><summary>My TV is missing from the list</summary>
+<p>Check that both devices are on the same network and that guest Wi‑Fi does not block communication between them. Select <strong>IP 주소로 연결</strong> (Connect by IP) and enter the address from the TV’s network settings. Some smart TVs do not support Android TV remote control.</p></details>
+<details><summary>Can I customize the controls for each TV?</summary>
+<p>Tap the TV name at the top to switch devices. Open <strong>설정 → 내 리모컨</strong> (Settings → My remotes) to edit buttons, group favorite apps or add a directional pad or touchpad. Use <strong>위젯 및 잠금화면</strong> in Settings for widget and lock screen controls.</p></details>
+<details><summary>How do I open installed TV apps and use the mouse?</summary>
+<p>For optional <strong>Plus</strong> features, pair the basic remote first. Install and open TV Link for TV on your TV. Read the sharing notice. If you agree, the TV sends the names, package IDs and icons of launchable apps to registered phones, which store the list.</p>
+<p>On the phone, open <strong>설정 → TV 연결 관리 → Plus 연결</strong> (Settings → Manage TV connections → Connect Plus). Scan the QR code or enter the codes manually. Select <strong>목록 공유 중지</strong> on the TV to stop new registrations and list transfers.</p>
+<p>For mouse control, select <strong>마우스 허용</strong> on the TV and enable the accessibility service. Registered phones can move the pointer, tap, scroll and drag. Go to the TV home screen, then open <strong>마우스 패드</strong> on your phone. Select <strong>마우스 해제</strong> in the TV app to stop.</p></details>
+<details><summary>What does PRO include?</summary>
+<p>The free version may show ads on your phone. <strong>PRO</strong> is a one-time purchase to remove those ads. Check the store checkout screen for your price. The TV, widgets and lock screen have no ads. Plus does not require PRO.</p>
+<p>After reinstalling, use the original store and account and select <strong>설정 → PRO 구매 → 구매 복원</strong> (Settings → Purchase PRO → Restore purchase). For a pending order, use <strong>결제 상태 확인</strong> to check its status before trying again.</p></details>
+<details><summary>How do I remove a TV and delete saved data?</summary>
+<p>For Plus, remove the phone under <strong>기기 관리</strong> on the TV, then remove the TV on your phone under <strong>등록한 TV 관리 → 관리 → 이 휴대폰에서 등록 해제</strong>. Remove the basic pairing in <strong>설정 → TV 연결 관리 → 이 TV 연결 해제</strong>.</p>
+<p>To delete remaining preferences and images, clear app data in Android settings or uninstall the app on each device. <a href="privacy.html#delete-en">Retention, deletion and privacy requests</a></p></details>
+<section class="contact"><h2>Contact support</h2>
+<p>Include your TV and phone models, which screen you were on and what you tapped. Please keep QR codes, pairing codes, passwords and payment details private.</p>
+<a href="mailto:sdlckdrl@gmail.com">sdlckdrl@gmail.com</a></section>
+<a href="privacy.html#en">Privacy Policy</a>
+</article>
+</main>
+<footer style="margin-top:2.4rem"><span>TV Link · dev.tvlink.phone</span><nav aria-label="언어 선택 · Language"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a></nav></footer>
+</body>
+</html>
