@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="모두의 리모컨 TV 연결, 리모컨 편집, Plus와 PRO 구매 복원, 데이터 삭제 안내 및 문의. TV Link support for Android TV and Google TV.">
+<meta name="description" content="모두의 리모컨으로 Android TV와 Google TV를 연결하고, Plus로 설치 앱을 열고, 휴대폰을 블루투스 마우스로 사용하는 방법. TV Link setup and Bluetooth mouse guide.">
 <title>모두의 리모컨 · TV Link | 사용 안내 및 지원</title>
 <link rel="icon" href="icon.png" type="image/png">
 <style>
@@ -50,82 +50,229 @@ details p+p{margin-top:-.6rem}
 .contact a{font-weight:650}
 footer{border-top:1px solid var(--line);color:var(--sub);padding-block:1.4rem 2.4rem}
 article[lang=en]{word-break:normal}
-@supports selector(body:has(#en:target)){
+@supports selector(body:has(#en:target, #en :target)){
 article[lang=en]{display:none}
-body:has(#en:target) article[lang=ko]{display:none}
-body:has(#en:target) article[lang=en]{display:block}
-body:not(:has(#en:target)) nav a[href="#ko"],body:has(#en:target) nav a[href="#en"]{background:var(--tint);font-weight:700}
+body:has(#en:target, #en :target) article[lang=ko]{display:none}
+body:has(#en:target, #en :target) article[lang=en]{display:block}
+body:not(:has(#en:target, #en :target)) nav a[href="#ko"],body:has(#en:target, #en :target) nav a[href="#en"]{background:var(--tint);font-weight:700}
 }
 @media(max-width:650px){body{font-size:16px}header,main,footer{padding-inline:1.25rem}header{padding-block:1rem}.hero{padding:.8rem 0 .3rem;grid-template-columns:minmax(0,1fr) 4rem;gap:.65rem;align-items:start}.hero p{grid-column:1/-1}.hero div{display:contents}.hero h1{align-self:center}.hero img{grid-column:2;grid-row:1}.hero p{margin-top:.3rem}ol,.contact{padding:1rem}li{gap:.65rem}h2{margin-top:1.8rem}header,footer{font-size:.9rem}nav a{padding-inline:.5rem}}
 @media(prefers-color-scheme:dark){:root{--bg:#191b19;--ink:#f5f6ee;--body:#dfe2d9;--sub:#bcc2b8;--accent:#92e0c6;--line:#3c423d;--tint:#24362f;--surface:#202320}}
+.guides{margin:1.1rem 0 1.8rem;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.guides a{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.45rem;text-align:center;border:1px solid var(--line);border-radius:1rem;background:var(--surface);color:var(--ink);font-size:.96rem;font-weight:680;line-height:1.4;padding:1.05rem .4rem}
+.guides svg{display:block;width:1.75rem;height:1.75rem;color:var(--accent);fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.75}
+.guides a:hover,.guides a:focus-visible{border-color:var(--accent);background:var(--tint);text-decoration:none}
+.guide{scroll-margin-block-start:1.5rem;margin-top:2.35rem}
+.guide h2{margin:.2rem 0 .65rem}
+.guide h2 span{display:inline-block;vertical-align:middle;background:var(--tint);color:var(--accent);font-weight:700;font-size:.82rem;padding:.18rem .65rem;margin-left:.25rem;letter-spacing:0;border-radius:1rem}
+.guide h2+p{margin-bottom:1rem}
+.guide details:first-of-type{margin-top:1.1rem}
+.tip{margin-top:1.15rem;border-left:3px solid var(--accent);padding-left:1rem}
+.tip strong:first-child{color:var(--accent);display:block;margin-bottom:.15rem}
+.gestures{margin:1.15rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border-radius:1rem;border:1px solid var(--line);overflow:hidden}
+.gestures div{padding:.85rem 1.15rem;background:var(--surface)}
+.gestures dt{font-weight:700;color:var(--accent)}
+.gestures dd{margin:0;font-size:.94rem}
+article[lang=en] strong{word-break:keep-all}
+@media(max-width:520px){
+  .guides{gap:.38rem;margin-bottom:1.75rem}
+  .guides a{justify-content:flex-start;padding:.85rem .18rem;font-size:.85rem;letter-spacing:-.03em;text-wrap:balance}
+  .guide{margin-top:1.8rem}
+  .gestures{grid-template-columns:1fr}
+  .gestures div{display:grid;grid-template-columns:34% 1fr;align-items:center;padding:.75rem;gap:.3rem}
+  .gestures dt{line-height:1.35}
+  .gestures dd{line-height:1.55}
+  details p{padding-right:.2rem}
+}
+@media print{header,.guides,footer{display:none}h2,summary{break-after:avoid}li,.gestures div{break-inside:avoid}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="display:block;position:absolute">
+<symbol id="remote-icon" viewBox="0 0 28 28">
+<rect x="6.5" y="1.75" width="15" height="24.5" rx="6"/>
+<circle cx="14" cy="10" r="4.2"/><circle cx="14" cy="10" r=".55"/>
+<path d="M10.5 18.5h1.4m4.2 0h1.4m-7 3.2h1.4m4.2 0h1.4"/>
+</symbol>
+<symbol id="apps-icon" viewBox="0 0 28 28">
+<rect x="2.5" y="2.5" width="9" height="9" rx="2.5"/><rect x="16.5" y="2.5" width="9" height="9" rx="2.5"/>
+<rect x="2.5" y="16.5" width="9" height="9" rx="2.5"/><path d="M21 16.5v9m-4.5-4.5h9"/>
+</symbol>
+<symbol id="mouse-icon" viewBox="0 0 28 28">
+<rect x="5.4" y="1.8" width="17.2" height="24.4" rx="8.6"/><path d="M14 2v9.5m-8.5 0h17"/>
+</symbol>
+</svg>
 <header><span>TV Link</span><nav aria-label="언어 선택 · Language"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a></nav></header>
 <main>
 <article id="ko" lang="ko">
 <div class="hero"><div><h1>모두의 리모컨</h1>
-<p>휴대폰으로 Android TV와 Google TV를 조작하세요. TV마다 자주 쓰는 버튼을 고르고, 검색어는 휴대폰 키보드로 입력할 수 있어요.</p></div>
+<p>휴대폰으로 Android TV와 Google TV를 조작하세요. TV별로 버튼을 고르고, 설치된 앱을 열거나 마우스 커서를 움직일 수 있어요.</p></div>
 <img src="icon.png" alt="" width="512" height="512"></div>
-<h2>처음 연결하기</h2>
+<nav class="guides" aria-label="연결 방법 바로가기">
+<a href="#remote"><svg aria-hidden="true"><use href="#remote-icon"/></svg>기본 리모컨</a>
+<a href="#plus"><svg aria-hidden="true"><use href="#apps-icon"/></svg>Plus 연결</a>
+<a href="#mouse"><svg aria-hidden="true"><use href="#mouse-icon"/></svg>블루투스 마우스</a>
+</nav>
+
+<section id="remote" class="guide" aria-labelledby="remote-title">
+<h2 id="remote-title">기본 리모컨 연결하기</h2>
+<p>휴대폰에만 앱을 설치하면 돼요. TV를 켜고 두 기기를 같은 Wi-Fi에 연결하세요.</p>
 <ol>
-<li><span>TV를 켜고 휴대폰과 TV를 같은 Wi‑Fi에 연결하세요.</span></li>
-<li><span>휴대폰에서 <strong>TV 찾기</strong>를 누르고 조작할 TV를 고르세요.</span></li>
-<li><span>TV에 표시된 <strong>6자리 코드</strong>를 입력하세요. 연결되면 바로 리모컨을 쓸 수 있어요.</span></li>
+<li><span>휴대폰에서 <strong>모두의 리모컨</strong>을 열고 왼쪽 위 <strong>TV 찾기</strong>를 누르세요.</span></li>
+<li><span>목록에서 TV를 선택하고 TV 화면의 <strong>6자리 코드</strong>를 휴대폰에 입력하세요. 숫자와 영문자 A~F가 섞일 수 있어요.</span></li>
+<li><span><strong>연결</strong>을 누르면 기본 리모컨이 열려요. 다른 TV를 쓰려면 화면 위의 TV 이름을 누르세요.</span></li>
 </ol>
-<p class="intro">기본 조작은 TV의 Android TV Remote Service를 사용합니다. 앱 화면은 한국어로 제공되며, 제조사와 TV 모델, 사용 중인 앱에 따라 전원, 볼륨, 입력과 음성 기능이 다를 수 있습니다.</p>
+<p class="intro">기본 조작은 TV의 Android TV Remote Service를 사용해요. TV 모델과 앱에 따라 전원, 볼륨, 키보드, 음성 기능이 다를 수 있어요.</p>
+<details><summary>TV가 목록에 없거나 연결이 끊겼어요</summary>
+<p>두 기기의 Wi-Fi 이름이 같은지 확인하고 <strong>다시 검색</strong>을 누르세요. 게스트 Wi-Fi는 기기 간 통신을 막을 수 있어요. <strong>IP 주소로 연결</strong>을 누르고 TV의 네트워크 설정에 나온 주소를 입력할 수도 있어요.</p>
+<p>이전에 연결한 TV라면 <strong>설정 → TV 연결 관리 → 다시 연결</strong>을 누르세요. 코드를 다시 입력해야 할 때는 <strong>기존 TV 다시 인증</strong>을 선택하세요.</p></details>
+</section>
+
+<section id="plus" class="guide" aria-labelledby="plus-title">
+<h2 id="plus-title">TV에 설치된 앱 열기 <span>Plus</span></h2>
+<p>휴대폰에서 앱을 고르면 TV에서 열려요. 먼저 같은 Wi-Fi에서 <a href="#remote">기본 리모컨</a>을 연결하세요.</p>
+<ol>
+<li><span><strong>TV</strong>에도 앱을 설치하고 <strong>모두의 리모컨 TV</strong>를 여세요. 앱 목록 공유 안내를 읽고 동의하시면 <strong>동의하고 연결</strong>을 선택하세요.</span></li>
+<li><span><strong>휴대폰</strong>에서 <strong>설정 → TV 연결 관리 → Plus 연결 → TV QR 스캔</strong>을 누르세요. 카메라 사용을 허용하고 TV에 나온 QR 코드를 비추세요.</span></li>
+<li><span>등록이 끝나면 휴대폰의 <strong>설정 → TV 연결 관리 → 설치 앱 열기</strong>에서 실행할 앱을 선택하세요.</span></li>
+</ol>
+<details><summary>QR 코드가 안 보이거나 카메라를 쓸 수 없어요</summary>
+<p>이미 휴대폰을 등록한 TV라면 <strong>기기 관리 → 기기 추가</strong>에서 새 QR 코드를 띄우세요.</p>
+<p>카메라 없이 연결하려면 양쪽에서 <strong>코드로 연결</strong>을 선택하세요. 휴대폰에서 TV를 고르고 TV에 나온 기기 확인 코드와 인증번호를 차례로 입력하세요.</p></details>
+<details><summary>TV 앱 목록 공유를 중지하고 싶어요</summary>
+<p>공유에 동의하면 TV가 실행 가능한 앱의 이름, 패키지 ID와 아이콘을 등록한 휴대폰에 보내고 휴대폰은 이 목록을 저장해요.</p>
+<p>TV 앱에서 <strong>기기 관리 → 목록 공유 중지</strong>를 선택하면 새 Plus 연결과 목록 전송이 멈춰요. 기존 등록과 저장된 목록, 바로가기는 남아요.</p></details>
+</section>
+
+<section id="mouse" class="guide" aria-labelledby="mouse-title">
+<h2 id="mouse-title">블루투스 마우스 연결하기</h2>
+<p>휴대폰과 TV의 블루투스를 켜세요. 기본 리모컨이나 Plus를 연결하지 않아도 되고, 접근성 서비스를 켤 필요도 없어요.</p>
+<ol>
+<li><span><strong>휴대폰</strong>에서 <strong>설정 → 블루투스 마우스 → TV 연결하기</strong>를 누르세요. 주변 기기 권한과 검색을 허용한 뒤 휴대폰 이름이 보이는 화면을 열어 두세요.</span></li>
+<li><span><strong>TV</strong>에서 <strong>모두의 리모컨 TV</strong>를 열고 상단의 <strong>블루투스 마우스</strong>를 선택하세요. 주변 기기 권한을 허용한 뒤 내 휴대폰 이름을 고르세요. 이 메뉴는 블루투스를 지원하는 Android 12 이상 TV에 표시돼요.</span></li>
+<li><span>두 기기에서 페어링 요청을 확인하세요. 번호가 표시되면 <strong>두 화면의 번호가 같을 때만</strong> 양쪽에서 승인하세요.</span></li>
+<li><span><strong>마지막으로 휴대폰에서 TV 이름을 누르세요.</strong> 예를 들어 ‘거실 TV에 연결’을 누르면 마우스 패드가 열려요.</span></li>
+</ol>
+<p class="tip"><strong>TV 앱이 없거나 메뉴가 안 보이나요?</strong> 두 번째 단계에서 TV의 <strong>설정 → 리모컨 및 액세서리 → 액세서리 페어링</strong>을 열어 내 휴대폰을 선택하세요. 이후에는 위의 3~4단계를 따라 하세요.</p>
+<p class="intro">블루투스 마우스로 동작할 수 있는 Android 9 이상 휴대폰과 블루투스 마우스를 지원하는 TV가 필요해요. TV 설정의 메뉴 이름은 기기마다 다를 수 있어요.</p>
+<dl class="gestures" aria-label="마우스 패드 사용법">
+<div><dt>커서 이동</dt><dd>한 손가락으로 밀기</dd></div>
+<div><dt>클릭</dt><dd>가볍게 한 번 누르기</dd></div>
+<div><dt>스크롤</dt><dd>두 손가락으로 위아래로 밀기</dd></div>
+<div><dt>드래그</dt><dd>길게 누른 채 움직이기</dd></div>
+</dl>
+<details><summary>휴대폰이나 TV가 목록에 안 보여요</summary>
+<p>휴대폰의 검색 허용 시간이 끝났다면 <strong>TV 연결하기</strong>를 다시 누르고 TV 앱에서 <strong>다시 찾기</strong>를 선택하세요. 이미 페어링한 TV는 휴대폰의 <strong>다른 기기 선택</strong>에서 찾을 수 있어요.</p></details>
+<details><summary>커서가 안 움직이거나 클릭이 안 돼요</summary>
+<p>기본 방향키를 대신하는 <strong>터치패드</strong>와 커서를 움직이는 <strong>마우스 패드</strong>는 달라요. 블루투스 마우스 화면에 ‘연결됨’과 원하는 TV 이름이 보이는지 확인하세요. 클릭을 지원하지 않는 TV 앱에서는 방향키와 확인 버튼을 사용하세요.</p></details>
+</section>
+
 <h2>자주 묻는 질문</h2>
-<details><summary>TV가 목록에 없어요</summary>
-<p>휴대폰과 TV가 같은 네트워크에 있는지, 게스트 Wi‑Fi에서 기기 간 통신을 제한하는지 확인하세요. <strong>IP 주소로 연결</strong>을 선택해 TV의 네트워크 설정에 표시된 주소를 입력해 보세요. 모든 스마트 TV가 Android TV 리모컨 방식을 지원하는 것은 아닙니다.</p></details>
-<details><summary>TV마다 다른 버튼을 쓰고 싶어요</summary>
-<p>상단 TV 이름을 눌러 기기를 바꾸고 <strong>설정 → 내 리모컨</strong>에서 버튼을 편집하세요. 자주 쓰는 앱을 모아 놓거나 방향키와 터치패드를 배치할 수 있습니다. <strong>설정 → 위젯 및 잠금화면</strong>에서는 휴대폰에서 바로 쓸 버튼을 고를 수 있어요.</p></details>
-<details><summary>TV에 설치한 앱과 마우스는 어떻게 쓰나요?</summary>
-<p>선택 기능인 <strong>Plus</strong>를 사용하려면 먼저 기본 연결을 마치세요. TV에도 앱을 설치하고 <strong>모두의 리모컨 TV</strong>를 여세요. 목록 공유 안내를 확인하고 동의하면 등록한 휴대폰에 실행 가능한 앱 이름, 패키지 ID와 아이콘을 보내 저장합니다.</p>
-<p>휴대폰에서 <strong>설정 → TV 연결 관리 → Plus 연결</strong>을 누르고 TV의 QR을 스캔하거나 코드를 직접 입력하세요. TV의 <strong>목록 공유 중지</strong>로 새 연결과 목록 전송을 멈출 수 있습니다.</p>
-<p>마우스는 TV의 <strong>마우스 허용</strong>과 접근성 서비스 설정이 필요합니다. 등록된 휴대폰에서 포인터 이동, 클릭, 스크롤, 드래그를 전달합니다. TV 홈으로 나간 뒤 휴대폰에서 <strong>마우스 패드</strong>를 여세요. TV 앱에서 <strong>마우스 해제</strong>를 눌러 중지할 수 있습니다.</p></details>
-<details><summary>무료 버전과 PRO는 어떻게 다른가요?</summary>
-<p>무료 버전은 휴대폰에 광고가 표시될 수 있습니다. <strong>PRO</strong>는 휴대폰 광고를 없애는 일회성 구매입니다. 가격은 해당 스토어의 결제 화면에서 확인하세요. TV, 위젯과 잠금화면에는 광고가 없습니다. Plus 연결에는 PRO 구매가 필요하지 않습니다.</p>
-<p>재설치 후에는 처음 결제한 스토어와 계정을 사용해 <strong>설정 → PRO 구매 → 구매 복원</strong>을 선택하세요. 결제 확인 중에는 다시 구매하지 말고 <strong>결제 상태 확인</strong>을 눌러 주세요.</p></details>
+<details><summary>TV마다 다른 리모컨을 쓰려면 어떻게 하나요?</summary>
+<p>상단의 TV 이름을 눌러 기기를 바꾸고 <strong>설정 → 내 리모컨</strong>을 여세요. 기본 배치를 복사하려면 <strong>기본형으로 만들기</strong>, 처음부터 직접 배치하려면 <strong>빈 리모컨부터 만들기</strong>를 누르세요.</p>
+<p>저장한 배치는 <strong>사용하기</strong>로 바로 전환하고 <strong>편집</strong>으로 수정해요. 빈칸을 눌러 앱 모음이나 마우스 패드를 넣은 뒤 <strong>저장하고 사용</strong>을 누르세요.</p></details>
+<details><summary>휴대폰 키보드가 자동으로 열리지 않아요</summary>
+<p>TV 앱이 입력칸 정보를 보내면 휴대폰 키보드가 열려요. 자동으로 열리지 않으면 TV의 검색창을 선택한 다음 휴대폰의 <strong>키보드</strong>를 누르세요. 바로 입력 중에는 글자가 TV로 즉시 전송돼요.</p></details>
+<details><summary>위젯과 잠금화면 버튼은 어디서 바꾸나요?</summary>
+<p>TV를 연결한 뒤 <strong>설정 → 위젯 및 잠금화면</strong>을 여세요. <strong>위젯 버튼 편집</strong>에서 위젯마다 TV와 버튼을 고를 수 있어요. <strong>잠금화면 리모컨</strong>에서는 버튼 세 개와 표시 시간을 정하고 알림을 허용하세요.</p></details>
+<details><summary>PRO는 무엇이고 구매는 어떻게 복원하나요?</summary>
+<p><strong>PRO</strong>는 휴대폰 광고를 없애는 일회성 구매예요. 가격은 스토어 결제 화면에서 확인하세요. TV, 위젯과 잠금화면에는 광고가 없어요. Plus와 블루투스 마우스는 PRO 구매 없이 사용할 수 있어요.</p>
+<p>처음 구매한 스토어에서 같은 계정으로 로그인한 후 <strong>설정 → 광고 제거(PRO) → 구매 복원</strong>을 누르세요. 결제 대기 중이라면 <strong>결제 상태 확인</strong>을 누르세요. 구매가 확인되면 <strong>PRO 사용 중</strong>으로 표시돼요.</p></details>
 <details><summary>연결 정보와 저장한 데이터를 지우려면요?</summary>
-<p>Plus를 사용했다면 TV의 <strong>기기 관리</strong>에서 휴대폰을 해제하고, 휴대폰의 <strong>등록한 TV 관리 → 관리 → 이 휴대폰에서 등록 해제</strong>를 선택하세요. 기본 연결은 <strong>설정 → TV 연결 관리 → 이 TV 연결 해제</strong>에서 지울 수 있습니다.</p>
-<p>남은 설정과 이미지는 각 기기의 Android 설정에서 앱 데이터를 삭제하거나 앱을 제거해 지울 수 있습니다. <a href="privacy.html#delete-ko">보관 및 삭제 방법과 개인정보 문의</a></p></details>
+<p><strong>기본 리모컨</strong>은 <strong>설정 → TV 연결 관리 → 이 TV 연결 해제</strong>를 누르세요. Plus 등록과 직접 만든 리모컨은 남아요.</p>
+<p><strong>Plus</strong>는 먼저 TV 앱의 <strong>기기 관리</strong>에서 해당 휴대폰의 등록을 해제하세요. 휴대폰에서는 <strong>설정 → TV 연결 관리 → 등록한 TV 관리</strong>를 열고 해당 TV의 <strong>관리 → 이 휴대폰에서 등록 해제</strong>를 선택하세요.</p>
+<p><strong>블루투스 마우스</strong>는 연결 중이라면 <strong>기기 변경</strong>을 누른 뒤 <strong>다른 기기 선택 → 저장한 기기 지우기</strong>로 앱에 저장된 주소를 지우세요. 페어링도 해제하려면 휴대폰과 TV의 블루투스 설정에서 각각 기기를 삭제하세요.</p>
+<p>남은 설정과 이미지는 각 기기에서 앱 데이터를 삭제하거나 앱을 제거해 지울 수 있어요. <a href="privacy.html#delete-ko">보관 및 삭제 방법과 개인정보 문의</a></p></details>
 <section class="contact"><h2>도움이 필요하신가요?</h2>
-<p>TV와 휴대폰 모델, 문제가 생긴 화면과 직전에 누른 버튼을 알려주세요. QR, 인증 코드, 비밀번호나 결제 정보는 보내지 마세요.</p>
+<p>TV와 휴대폰 모델, 문제가 생긴 화면과 직전에 누른 버튼을 알려 주세요. QR 코드, 인증번호, 비밀번호나 결제 정보는 보내지 마세요.</p>
 <a href="mailto:sdlckdrl@gmail.com">sdlckdrl@gmail.com</a></section>
 <a href="privacy.html">개인정보처리방침</a>
 </article>
 <article id="en" lang="en">
 <div class="hero"><div><h1>TV Link</h1>
-<p>Control your Android TV or Google TV from your phone. Choose different buttons for each TV and type searches on your phone keyboard.</p></div>
+<p>Use your phone to control Android TV or Google TV, open apps and move the pointer. The app is in Korean. The steps below include the labels you’ll see on screen.</p></div>
 <img src="icon.png" alt="" width="512" height="512"></div>
-<h2>Connect for the first time</h2>
+<nav class="guides" aria-label="Connection guides">
+<a href="#remote-en"><svg aria-hidden="true"><use href="#remote-icon"/></svg>Remote</a>
+<a href="#plus-en"><svg aria-hidden="true"><use href="#apps-icon"/></svg>Plus</a>
+<a href="#mouse-en"><svg aria-hidden="true"><use href="#mouse-icon"/></svg>Bluetooth mouse</a>
+</nav>
+
+<section id="remote-en" class="guide" aria-labelledby="remote-title-en">
+<h2 id="remote-title-en">Connect the basic remote</h2>
+<p>You only need the app on your phone. Turn on the TV and connect both devices to the same Wi-Fi network.</p>
 <ol>
-<li><span>Turn on the TV. Connect your phone and TV to the same Wi‑Fi network.</span></li>
-<li><span>On your phone, tap <strong>TV 찾기</strong> (Find a TV) and select your TV.</span></li>
-<li><span>Enter the <strong>six-character code</strong> shown on your TV. The remote is ready when pairing finishes.</span></li>
+<li><span>Open <strong>모두의 리모컨</strong> (TV Link) on your phone. Tap <strong>TV 찾기</strong> (Find TV) at the top left.</span></li>
+<li><span>Choose your TV. Enter the <strong>six-character code</strong> from the TV on your phone. It can include numbers and the letters A–F.</span></li>
+<li><span>Tap <strong>연결</strong> (Connect) to open the remote. Tap the TV name at the top to switch TVs.</span></li>
 </ol>
-<p class="intro">The app interface is in Korean. Basic controls use Android TV Remote Service. Power, volume, text entry and voice support vary by manufacturer, model and TV app.</p>
+<p class="intro">The basic remote uses Android TV Remote Service. Power, volume, keyboard and voice support vary by TV model and app.</p>
+<details><summary>I can’t find or reconnect to my TV</summary>
+<p>Check the Wi-Fi name on each device and tap <strong>다시 검색</strong> (Search again). A guest network may block communication between devices. You can also tap <strong>IP 주소로 연결</strong> (Connect by IP) and enter the address from your TV’s network settings.</p>
+<p>For a saved TV, go to <strong>설정 → TV 연결 관리 → 다시 연결</strong> (Settings → Manage TVs → Reconnect). To enter a new code, choose <strong>기존 TV 다시 인증</strong> (Verify saved TV again).</p></details>
+</section>
+
+<section id="plus-en" class="guide" aria-labelledby="plus-title-en">
+<h2 id="plus-title-en">Open apps installed on your TV <span>Plus</span></h2>
+<p>Choose an app on your phone to open it on your TV. First, connect the <a href="#remote-en">basic remote</a> over Wi-Fi.</p>
+<ol>
+<li><span><strong>On the TV</strong>, install and open <strong>모두의 리모컨 TV</strong> (TV Link for TV). Read the app list sharing notice. If you agree, select <strong>동의하고 연결</strong> (Agree and connect).</span></li>
+<li><span><strong>On your phone</strong>, tap <strong>설정 → TV 연결 관리 → Plus 연결 → TV QR 스캔</strong> (Settings → Manage TVs → Connect Plus → Scan TV QR code). Allow camera access and scan the QR code on your TV.</span></li>
+<li><span>Once registered, return to <strong>설정 → TV 연결 관리</strong> on your phone. Tap <strong>설치 앱 열기</strong> (Open installed apps) and choose an app.</span></li>
+</ol>
+<details><summary>I can’t see or scan the QR code</summary>
+<p>If a phone is already registered, select <strong>기기 관리 → 기기 추가</strong> (Manage devices → Add device) on the TV to show a new QR code.</p>
+<p>To connect without the camera, select <strong>코드로 연결</strong> (Connect with a code) on both devices. Choose your TV on the phone. Enter the device verification code, then the authentication code shown on the TV.</p></details>
+<details><summary>How do I stop sharing the app list?</summary>
+<p>With your permission, the TV sends the names, package IDs and icons of apps it can launch to registered phones. The phones save this list.</p>
+<p>In the TV app, select <strong>기기 관리 → 목록 공유 중지</strong> (Manage devices → Stop sharing the list) to stop new Plus registrations and transfers. Existing registrations, saved lists and shortcuts remain.</p></details>
+</section>
+
+<section id="mouse-en" class="guide" aria-labelledby="mouse-title-en">
+<h2 id="mouse-title-en">Use your phone as a Bluetooth mouse</h2>
+<p>Turn on Bluetooth on both devices. You can use the mouse without pairing the basic remote, connecting Plus or enabling an accessibility service.</p>
+<ol>
+<li><span><strong>On your phone</strong>, tap <strong>설정 → 블루투스 마우스 → TV 연결하기</strong> (Settings → Bluetooth Mouse → Connect to TV). Allow nearby device access and make your phone discoverable. Keep the screen showing your phone’s name open.</span></li>
+<li><span><strong>On the TV</strong>, open <strong>모두의 리모컨 TV</strong> and select <strong>블루투스 마우스</strong> (Bluetooth Mouse) at the top. Allow nearby device access and pick your phone by name. This option is available on supported TVs running Android 12 or later.</span></li>
+<li><span>Check the pairing request on both devices. If you see a number, approve pairing <strong>only if both numbers match</strong>.</span></li>
+<li><span><strong>On the phone, tap your TV’s name</strong> to finish connecting. For example, <strong>거실 TV에 연결</strong> connects to “Living Room TV” and opens the mouse pad.</span></li>
+</ol>
+<p class="tip"><strong>No TV app or Bluetooth Mouse option?</strong> For step 2, open <strong>Settings → Remotes &amp; Accessories → Pair accessory</strong> on the TV and select your phone. Then follow steps 3 and 4.</p>
+<p class="intro">You need a phone running Android 9 or later that can act as a Bluetooth mouse and a TV that supports a Bluetooth mouse. Menu names vary by TV.</p>
+<dl class="gestures" aria-label="Mouse pad gestures">
+<div><dt>Move the pointer</dt><dd>Slide one finger</dd></div>
+<div><dt>Click</dt><dd>Tap once</dd></div>
+<div><dt>Scroll</dt><dd>Swipe up or down with two fingers</dd></div>
+<div><dt>Drag</dt><dd>Touch and hold, then move</dd></div>
+</dl>
+<details><summary>My phone or TV isn’t listed</summary>
+<p>If the discovery timer expires, tap <strong>TV 연결하기</strong> on your phone again and select <strong>다시 찾기</strong> (Search again) in the TV app. If you’ve already paired the TV, tap <strong>다른 기기 선택</strong> (Choose another device) on the phone.</p></details>
+<details><summary>The pointer won’t move or clicks don’t work</summary>
+<p>Use <strong>마우스 패드</strong> (Mouse Pad) to move the pointer. <strong>터치패드</strong> (Touchpad) sends directional commands. Check for <strong>연결됨</strong> (Connected) and the correct TV name on the Bluetooth Mouse screen. If a TV app ignores clicks, use the arrow keys and OK.</p></details>
+</section>
+
 <h2>Frequently asked questions</h2>
-<details><summary>My TV is missing from the list</summary>
-<p>Check that both devices are on the same network and that guest Wi‑Fi does not block communication between them. Select <strong>IP 주소로 연결</strong> (Connect by IP) and enter the address from the TV’s network settings. Some smart TVs do not support Android TV remote control.</p></details>
-<details><summary>Can I customize the controls for each TV?</summary>
-<p>Tap the TV name at the top to switch devices. Open <strong>설정 → 내 리모컨</strong> (Settings → My remotes) to edit buttons, group favorite apps or add a directional pad or touchpad. Use <strong>위젯 및 잠금화면</strong> in Settings for widget and lock screen controls.</p></details>
-<details><summary>How do I open installed TV apps and use the mouse?</summary>
-<p>For optional <strong>Plus</strong> features, pair the basic remote first. Install and open TV Link for TV on your TV. Read the sharing notice. If you agree, the TV sends the names, package IDs and icons of launchable apps to registered phones, which store the list.</p>
-<p>On the phone, open <strong>설정 → TV 연결 관리 → Plus 연결</strong> (Settings → Manage TV connections → Connect Plus). Scan the QR code or enter the codes manually. Select <strong>목록 공유 중지</strong> on the TV to stop new registrations and list transfers.</p>
-<p>For mouse control, select <strong>마우스 허용</strong> on the TV and enable the accessibility service. Registered phones can move the pointer, tap, scroll and drag. Go to the TV home screen, then open <strong>마우스 패드</strong> on your phone. Select <strong>마우스 해제</strong> in the TV app to stop.</p></details>
-<details><summary>What does PRO include?</summary>
-<p>The free version may show ads on your phone. <strong>PRO</strong> is a one-time purchase to remove those ads. Check the store checkout screen for your price. The TV, widgets and lock screen have no ads. Plus does not require PRO.</p>
-<p>After reinstalling, use the original store and account and select <strong>설정 → PRO 구매 → 구매 복원</strong> (Settings → Purchase PRO → Restore purchase). For a pending order, use <strong>결제 상태 확인</strong> to check its status before trying again.</p></details>
+<details><summary>How do I customize the remote for each TV?</summary>
+<p>Tap the TV name at the top to switch devices. Open <strong>설정 → 내 리모컨</strong> (Settings → My remotes). Choose <strong>기본형으로 만들기</strong> to copy the standard layout or <strong>빈 리모컨부터 만들기</strong> to start from scratch.</p>
+<p>Tap <strong>사용하기</strong> to use a saved layout or <strong>편집</strong> to edit it. Select an empty space to add an app group or a mouse pad. Tap <strong>저장하고 사용</strong> (Save and use).</p></details>
+<details><summary>The phone keyboard doesn’t open automatically</summary>
+<p>The keyboard opens when a TV app reports a text field. If it stays closed, select the search field on the TV, then tap <strong>키보드</strong> (Keyboard) on your phone. Live input sends text as you type.</p></details>
+<details><summary>How do I change widget and lock screen buttons?</summary>
+<p>Connect your TV, then open <strong>설정 → 위젯 및 잠금화면</strong> (Settings → Widgets and lock screen). Use <strong>위젯 버튼 편집</strong> to choose a TV and buttons for each widget. Under <strong>잠금화면 리모컨</strong>, choose three buttons and a duration, then allow notifications.</p></details>
+<details><summary>What does PRO include and how do I restore it?</summary>
+<p><strong>PRO</strong> is a one-time purchase that removes phone ads. Check the price at checkout. The TV, widgets and lock screen have no ads. Plus and the Bluetooth mouse work without PRO.</p>
+<p>Sign in to the original store with the account you used to buy PRO. Select <strong>설정 → 광고 제거(PRO) → 구매 복원</strong> (Settings → Remove ads → Restore purchase). For a pending order, tap <strong>결제 상태 확인</strong> (Check payment status). When active, PRO appears as <strong>PRO 사용 중</strong>.</p></details>
 <details><summary>How do I remove a TV and delete saved data?</summary>
-<p>For Plus, remove the phone under <strong>기기 관리</strong> on the TV, then remove the TV on your phone under <strong>등록한 TV 관리 → 관리 → 이 휴대폰에서 등록 해제</strong>. Remove the basic pairing in <strong>설정 → TV 연결 관리 → 이 TV 연결 해제</strong>.</p>
-<p>To delete remaining preferences and images, clear app data in Android settings or uninstall the app on each device. <a href="privacy.html#delete-en">Retention, deletion and privacy requests</a></p></details>
+<p><strong>Basic remote.</strong> Select <strong>설정 → TV 연결 관리 → 이 TV 연결 해제</strong> (Settings → Manage TVs → Disconnect this TV). Your Plus registration and custom layouts remain.</p>
+<p><strong>Plus.</strong> First remove your phone under <strong>기기 관리</strong> (Manage devices) on the TV. On your phone, open <strong>설정 → TV 연결 관리 → 등록한 TV 관리</strong> (Settings → Manage TVs → Manage registered TVs). For that TV, select <strong>관리 → 이 휴대폰에서 등록 해제</strong> (Manage → Remove from this phone).</p>
+<p><strong>Bluetooth mouse.</strong> If connected, tap <strong>기기 변경</strong> (Change device). Tap <strong>다른 기기 선택 → 저장한 기기 지우기</strong> (Choose another device → Forget saved device) to clear the saved address. To unpair, also remove the pairing in Bluetooth settings on both devices.</p>
+<p>Clear app data or uninstall the app on each device to delete remaining preferences and images. <a href="privacy.html#delete-en">Retention, deletion and privacy requests</a></p></details>
 <section class="contact"><h2>Contact support</h2>
 <p>Include your TV and phone models, which screen you were on and what you tapped. Please keep QR codes, pairing codes, passwords and payment details private.</p>
 <a href="mailto:sdlckdrl@gmail.com">sdlckdrl@gmail.com</a></section>
 <a href="privacy.html#en">Privacy Policy</a>
 </article>
 </main>
-<footer style="margin-top:2.4rem"><span>TV Link · dev.tvlink.phone</span><nav aria-label="언어 선택 · Language"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a></nav></footer>
+<footer style="margin-top:2.4rem"><span>TV Link · 0.12.65 · dev.tvlink.phone</span><nav aria-label="언어 선택 · Language"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a></nav></footer>
 </body>
 </html>
